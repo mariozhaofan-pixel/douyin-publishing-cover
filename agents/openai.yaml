@@ -1,7 +1,7 @@
 interface:
   display_name: "抖音发布包与封面"
-  short_description: "四轮共创抖音发布包、双比例封面、本地缩略图与账号案例复盘"
-  default_prompt: "Use $douyin-publishing-cover to co-create my Douyin publishing package in four stages, reuse my existing decisions, research current samples, generate independent 3:4 and 4:3 covers, and create thumbnails locally."
+  short_description: "四轮共创抖音发布包、封面设计推导、系列视觉积累与本地缩略图"
+  default_prompt: "Use $douyin-publishing-cover to co-create my Douyin publishing package in four stages, explain the cover design, generate independent 3:4 and 4:3 covers with local thumbnails, and accumulate evidence for my series visual identity."
 
 policy:
   allow_implicit_invocation: true

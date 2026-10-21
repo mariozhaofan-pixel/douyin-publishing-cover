@@ -83,6 +83,8 @@ python $dyTool review-status --workspace $dyLibrary --input "项目标识.json"
 
 ## 真实反馈
 
+系列视觉档案使用 [系列视觉体系](series-identity.md) 的版本文件和作品索引，独立于下述已发布案例。未发布但已定稿的封面也可归档；无需虚构 `published_at`。当前脚本没有 `series-*` 命令，不把项目或账号级反馈冒充系列级偏好。作品的设计说明及所用系列快照通过现有 `review-record artifacts` 绑定。
+
 ```powershell
 python $dyTool feedback --workspace $dyLibrary --input "真实反馈.json"
 ```

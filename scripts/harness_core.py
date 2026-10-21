@@ -13,7 +13,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from statistics import median
 
-VERSION = '2.0.0'
+VERSION = '2.1.0'
 KINDS = ('story', 'emotion', 'life', 'pet', 'fantasy', 'music', 'product', 'other')
 SCOPE_FIELDS = ('creator_id', 'content_type', 'traffic_source', 'metric_id', 'metric_definition',
                 'metric_kind', 'unit', 'direction', 'window_days')
