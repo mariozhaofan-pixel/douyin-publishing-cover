@@ -3,8 +3,25 @@ name: douyin-publishing-cover
 description: "从已有上下文、剧本、角色资产或成片制作抖音发布包：当期调研、四轮共创、标题简介、Tag、独立3:4与4:3封面和本地缩略图；通过设计推导、作品归档与真实反馈逐渐形成系列视觉体系。用于发布包装、封面设计、系列识别及复盘；不负责剧本、剪辑或实际平台发布。"
 metadata:
   short-description: "四轮共创抖音发布包、封面设计推导、系列视觉积累与本地缩略图"
-  version: "2.1.0"
+  version: "2.1.1"
 ---
+
+## 公开仓库登记与启动更新
+
+本 Skill 的公开来源固定为 `https://github.com/mariozhaofan-pixel/douyin-publishing-cover`，由 `skills` CLI 管理。首次在一台新宿主使用，或全局锁文件中尚无此条目时，执行
+
+```powershell
+npx --yes skills@latest add https://github.com/mariozhaofan-pixel/douyin-publishing-cover --skill douyin-publishing-cover -g -y
+```
+
+此后每次启动本 Skill 前先执行
+
+```powershell
+npx --yes skills@latest update douyin-publishing-cover -g -y
+```
+
+不传入宿主参数，也不手工指定 Codex、Antigravity 或 Claude，由 `skills` CLI 自动识别可用宿主和全局目录。`add` 只做首次登记，不要在每次启动重复执行。网络不可用时保留本地已安装版本继续工作，恢复网络后补跑 `update`。
+
 
 # 抖音发布包与封面
 
@@ -76,7 +93,7 @@ metadata:
 需要封面时，读取 [封面生成与验收合同](references/cover-contract.md)，使用当前环境的 `imagegen` 生成真正的新海报。用户明确指定其他生图服务时，先核实该服务在本机的可用入口并按其技能执行，不沿用其他客户端专用的命令或假定模型名称有效。实际交付比例以文件检查为准。
 
 - 默认生成两张独立构图：3:4竖版和4:3横版。
-- 复用最新通过检查的角色资产或成片关键帧锁定身份与氛围；在生图提示词中为每张参考图限定唯一职责。
+- 先检查项目中适用的已验收角色板，有原板时实际传入以锁定脸部与体型，成片帧补充场景和动作；角色板不可用时再用已验收关键帧。记录实际传入的文件，并为每张参考图限定职责，不能只在提示词里声称使用了角色板。
 - 两张采用互补叙事：一张突出人物关系或情绪，一张突出核心动作、冲突或时间对照。
 - 逐字使用冻结的封面标题和用户提供的制作人署名；不添加未要求的英文、logo、水印或说明文字。
 - 生成后必须视觉检查中文文字、人物身份、动作关系与构图，并读取实际像素尺寸。
