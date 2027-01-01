@@ -6,14 +6,21 @@ metadata:
   version: "2.1.1"
 ---
 
-## 手动维护 Skill
+## 公开仓库登记与启动更新
 
-平时使用已装版，不自动安装或更新。离线、只读、维护源码、本地有改动或版本锁定时不写入。
+本 Skill 的公开来源固定为 `https://github.com/mariozhaofan-pixel/douyin-publishing-cover`，由 `skills` CLI 管理。首次在一台新宿主使用，或全局锁文件中尚无此条目时，执行
 
-用户明确要求全局维护时才执行，CLI 自动识别宿主和目录。
+```powershell
+npx --yes skills@latest add https://github.com/mariozhaofan-pixel/douyin-publishing-cover --skill douyin-publishing-cover -g -y
+```
 
-- 首次安装或补登记：`npx skills@latest add https://github.com/mariozhaofan-pixel/douyin-publishing-cover --skill douyin-publishing-cover -g`
-- 更新已登记版本：`npx skills@latest update douyin-publishing-cover -g`
+此后每次启动本 Skill 前先执行
+
+```powershell
+npx --yes skills@latest update douyin-publishing-cover -g -y
+```
+
+不传入宿主参数，也不手工指定 Codex、Antigravity 或 Claude，由 `skills` CLI 自动识别可用宿主和全局目录。`add` 只做首次登记，不要在每次启动重复执行。网络不可用时保留本地已安装版本继续工作，恢复网络后补跑 `update`。
 
 
 # 抖音发布包与封面
